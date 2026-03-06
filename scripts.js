@@ -1,24 +1,23 @@
-// Scripts for INSELN //
+// 1. Set the worker source immediately
+// Use the CDN version if your local path keeps failing to rule out pathing issues
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = "public/lib/build/pdf.worker.mjs";
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderFullPDF("/path/to/your/document.pdf");
-}
+  // Call the function with your actual file path
+  renderFullPDF("mtrls/inseln-src.pdf");
+});
 
-// 1. Point to your local worker file
-pdfjsLib.GlobalWorkerOptions.workerSrc = "public/lib/pdfjs/build/pdf.worker.mjs";
-
-url = "/mtrls/INSELN/INSELN.pdf"; // Example PDF URL
-
-async function renderFullPDF(url) {
-  const container = document.getElementById("pdf-viewer-container");
+async function renderFullPDF(pdfPath) {
+  // Target the element where PDFs should appear
+  const container = document.getElementById("body-el");
 
   try {
-    // 2. Load the document
-    const loadingTask = pdfjsLib.getDocument(url);
+    const loadingTask = pdfjsLib.getDocument(pdfPath);
     const pdf = await loadingTask.promise;
-    console.log(`PDF loaded: ${pdf.numPages} pages`);
 
-    // 3. Loop through every page
+    // Clear container in case of re-renders
+
     for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
       await renderPage(pdf, pageNum, container);
     }
@@ -28,31 +27,23 @@ async function renderFullPDF(url) {
 }
 
 async function renderPage(pdf, pageNum, container) {
-  // Fetch the page
   const page = await pdf.getPage(pageNum);
-  const viewport = page.getViewport({ scale: 1.5 }); // Adjust scale for zoom/quality
+  const viewport = page.getViewport({ scale: 1.5 });
 
-  // Create a canvas for this specific page
   const canvas = document.createElement("canvas");
   canvas.style.display = "block";
-  canvas.style.marginBottom = "20px"; // Space between pages
-  const context = canvas.getContext("2d");
+  canvas.style.margin = "20px auto"; // Centered with spacing
 
+  const context = canvas.getContext("2d");
   canvas.height = viewport.height;
   canvas.width = viewport.width;
 
-  container = document.getElementById("body-el");
   container.appendChild(canvas);
 
-  // Render the page into the canvas context
   const renderContext = {
     canvasContext: context,
     viewport: viewport,
   };
 
   await page.render(renderContext).promise;
-  console.log(`Page ${pageNum} rendered`);
 }
-
-// Initialize
-
