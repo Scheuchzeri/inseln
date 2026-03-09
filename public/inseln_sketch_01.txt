@@ -1,0 +1,33 @@
+# INSELN - 	LOGIC 
+# Author: 	ConradM. 
+# Date: 	09032026
+
+
+"""This module is supposed to represent the basic structure for the INSELN-display logic.""" 
+
+isl = { Dict } 
+viewport = { Everything currently displayed }
+canvas = { Everything available for dispaly }
+
+arrowKeyEvent
+mouseMoveEvent
+
+navMenu (outside of body-element?)
+contributorsContainer (floating over the screen)
+
+class Tree:
+"""A basic tree class, each island is one node."""
+pass
+
+	go_there(self, dir, idx):
+	"""When called this method will display the currently displayed isl 	with another one based on dir or idx. One or the other must be 	passed to the method. 
+	"""
+	pass
+
+
+
+def go_here(isl, dir, idx):
+	"""Works similarly to go_there but implemented as a function rather 	than a method.
+	"""
+	pass
+
